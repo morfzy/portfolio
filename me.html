@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Cutive+Mono&display=swap" rel="stylesheet">
+    <style>
+        *{
+            font-family: "Cutive Mono", monospace;
+        }
+        body{
+            background-color: black;
+        }
+        
+        #error-screen {
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            color: red;
+            font-size: 120px;
+            display: none;
+            animation: blink 0.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        #terminal-screen {
+            display: none;
+            padding: 20px;
+            color: green;
+            font-weight: 800;
+        }
+
+        .cmd-line {
+            white-space: nowrap;
+            overflow: hidden;
+            width: 0;
+            animation: typing 1s steps(40) forwards;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        .cmd-line:nth-child(2) { animation-delay: 1s; }
+        .cmd-line:nth-child(3) { animation-delay: 2s; }
+        .cmd-line:nth-child(4) { animation-delay: 3s; }
+        .cmd-line:nth-child(5) { animation-delay: 4s; }
+
+        .cutive-mono-regular {
+            font-family: "Cutive Mono", monospace;
+            font-weight: 400;
+            font-style: normal;
+        }
+        p{
+            font-size: larger;
+            color: green;
+            font-weight: 800;
+        }
+        ul{
+            font-size: large;
+            color: green;
+            font-weight: 800;
+        }
+        li{
+            text-decoration: none;
+            list-style-type: none;
+        }
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="error-screen">ERROR</div>
+
+    <div id="terminal-screen">
+        <p class="cmd-line">> initializing boot sequence...</p>
+        <p class="cmd-line">> loading linux kernel (openSUSE)...</p>
+        <p class="cmd-line">> establishing network connection...</p>
+        <p class="cmd-line">> mounting mysql databases...</p>
+        <p class="cmd-line">> granting access: Michał Idczak...</p>
+    </div>
+
+    <div id="container" style="display: none;">
+        <p>I am an IT student with a strong interest in computer systems, networks and web technologies. I have experience working with HTML, CSS and JavaScript, as well as basic knowledge of MySQL databases and PHP. I am familiar with operating systems such as openSUSE Linux and Windows Server, and I have knowledge of computer networks, hardware and configuration of technical devices. I enjoy learning new technologies and continuously developing my practical IT skills.</p>
+        <ul>
+            <li>Web: HTML, CSS, JavaScript (advanced)</li>
+            <li>Databases: MySQL (intermediate)</li>
+            <li>Programming: PHP (basic)</li>
+            <li>Operating systems: openSUSE Linux (basic), Windows Server (basic)</li>
+            <li>Networking: basic knowledge of computer networks</li>
+            <li>Hardware: computer hardware and technical device configuration</li>
+        </ul>
+    </div>
+    <script>
+        const error = document.getElementById('error-screen');
+        const terminal = document.getElementById('terminal-screen');
+        const content = document.getElementById('container');
+
+        error.style.display = 'block';
+
+        setTimeout(() => {
+            error.style.display = 'none';
+            
+            
+            terminal.style.display = 'block';
+
+            setTimeout(() => {
+                terminal.style.display = 'none';
+                
+               
+                content.style.display = 'block';
+            }, 5500);
+
+        }, 3000);
+</script>
+</body>
+</html>

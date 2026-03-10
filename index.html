@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cal+Sans&display=swap" rel="stylesheet">
+    <style>
+        *{
+            font-family: "Cal Sans", sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        #container{
+           display: flex;
+           flex-direction: column;
+           align-items: center; 
+        }
+        #name{
+           font-size: 72px; 
+           margin: 5px auto;
+           text-align: center;
+           cursor: pointer;
+            display: inline-block;
+           
+
+           background-image: linear-gradient(black, black);
+           background-position: 10% 100%;
+           background-repeat: no-repeat;
+           background-size: 0% 100%;
+
+
+            transition: color 0.5s ease-in-out, background-size 0.5s ease-in-out;
+        }
+        #link{
+            text-decoration: none;
+            color: black;
+            transition: color 0.5s ease-in-out;
+        }
+        #link:hover{
+            color: white;
+        }
+        #name:hover{
+            background-size: 100% 100%;
+            color: white;
+        }
+        #name::first-letter{
+            background-color: black;
+            color: rgb(255, 255, 255);
+            width: 200px;
+            height: 100px;
+        }
+        #desc{
+            font-size: 24px;
+            margin: 10px;
+        }
+        #know {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 10px;
+            font-size: 36px;
+        }   
+        #know a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s;
+        }
+        #know a:hover {
+            color: #ffffff;
+            background-color: black;
+        }
+        .cal-sans-regular {
+            font-family: "Cal Sans", sans-serif;
+            font-weight: 400;
+            font-style: normal;
+        }
+        .animowany {
+            position: relative;
+            text-decoration: none; 
+            
+            background-image: linear-gradient(black, black);
+            background-position: 0% 100%;
+            background-repeat: no-repeat;
+            background-size: 0% 2px; 
+            transition: background-size 0.5s ease-in-out;
+            display: inline-block; 
+        }
+        #desc:hover .animowany {
+            background-size: 100% 2px; 
+        }
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <header></header>
+    <div id="container">
+        <p id="name"><a href="me.html" id="link">Michał Idczak</a></p>
+        <p id="desc">IT student interested in <span class="animowany">web development</span>, computer networks and operating systems.</p>
+        <ul id="know">
+            <li><a href="https://google.com/search?q=html">HTML</a></li>
+            <li>•</li>
+            <li><a href="https://google.com/search?q=css">CSS</a></li>
+            <li>•</li>
+            <li><a href="https://google.com/search?q=javascript">JavaScript</a></li>
+            <li>•</li>
+            <li><a href="https://google.com/search?q=mysql">MySQL</a></li>
+        </ul>
+    </div>
+</body>
+</html>
